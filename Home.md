@@ -9,7 +9,7 @@ This wiki contains pages for each of the modules of Selmaprotbas:
 * Dissolved organic matter (dom.F90)
 On each page, you can find some background on the processes that are included and the different options that are available.
 
-For installation
+For installation and usage instructions, we instead refer you to the [ReadMe file](https://github.com/jorritmesman/selmaprotbas) on the main page.
 
 ## Model versioning
 This wiki is updated until model version 1.2.2
