@@ -13,6 +13,8 @@ On each page, you can find some background on the processes that are included an
 
 For installation and usage instructions, we instead refer you to the [ReadMe file](https://github.com/jorritmesman/selmaprotbas) on the main page.
 
+Although an effort has been made to make this wiki up-to-date and representative of the code, it remains possible that things are reflected incorrectly here. We encourage you to look at the code at least in addition to this wiki; the code is relatively well-documented, which helps in understanding what is going on.
+
 # Model versioning
 This wiki is updated until model version 1.2.2
 
