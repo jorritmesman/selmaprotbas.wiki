@@ -21,7 +21,7 @@ Updates to the model are reported in the [ReadMe file](https://github.com/jorrit
 # Authors
 The main developer and code maintainer of Selmaprotbas is Jorrit Mesman (Uppsala University, jorrit.mesman@ebc.uu.se). Parts of the code have additionally been suggested or contributed by (in alphabetical order) Fabian Bärenbold, Jorn Bruggeman, Hampus Markensten, Don Pierson, Shajar Regev, Nicolas Schnedler-Meyer, Tom Shatwell, and Muhammed Shikhani.
 
-However, as shown under Design history, the model code builds on previous work on the ERGOM, SELMA, PROTECH, and PROTBAS models, and for this, we need to acknowledge Karsten Bolding, Jorn Bruggeman, Alex Elliott, Wolfgang Fennel, Gennadi Lessin, Hampus Markensten, Thomas Neumann, Don Pierson, and Dennis Trolle. This list is almost certainly incomplete.
+However, as shown under [Design history](https://github.com/jorritmesman/selmaprotbas/wiki#design-history), the model code builds on previous work on the ERGOM, SELMA, PROTECH, and PROTBAS models, and for this, we need to acknowledge Karsten Bolding, Jorn Bruggeman, Alex Elliott, Wolfgang Fennel, Gennadi Lessin, Hampus Markensten, Thomas Neumann, Don Pierson, and Dennis Trolle. This list is almost certainly incomplete.
 
 Work on the Selmaprotbas model was funded by:
 1. The European Union’s Horizon 2020 Research and Innovation Programme under the Marie Skłodowska-Curie grant agreement no. 722518 ([MANTEL ITN project](https://cordis.europa.eu/project/id/722518/reporting))
