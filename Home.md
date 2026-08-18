@@ -5,10 +5,10 @@ Selmaprotbas, also abbreviated as "SP", is intended to be a model that is applic
 
 # Wiki structure
 This wiki contains pages for each of the modules of Selmaprotbas:
-* Biogeochemistry (selmaprotbas.F90)
-* Phytoplankton (phytoplankton.F90)
-* Zooplankton (zooplankton.F90)
-* Dissolved organic matter (dom.F90)
+* [Biogeochemistry](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry)
+* Phytoplankton
+* Zooplankton
+* Dissolved organic matter
 On each page, you can find some background on the processes that are included and the different options that are available.
 
 For installation and usage instructions, we instead refer you to the [ReadMe file](https://github.com/jorritmesman/selmaprotbas) on the main page.
