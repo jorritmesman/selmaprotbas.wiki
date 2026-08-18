@@ -1,7 +1,6 @@
-# The biogeochemistry module
 This page refers to the [selmaprotbas.F90](https://github.com/jorritmesman/selmaprotbas/blob/main/selmaprotbas/selmaprotbas.F90) script.
 
-## Content
+# Content
 * Code structure
 * State variables
 * Pelagic processes
