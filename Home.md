@@ -3,7 +3,11 @@ Selmaprotbas is an open-source, aquatic biogeochemical model that is coupled to 
 
 Selmaprotbas, also abbreviated as "SP", is intended to be a model that is applicable to a wide range of systems, including lakes and oceans, and with an intermediate complexity. Its intermediate complexity allows it to describe a wide array of processes in the water column and sediment, covering e.g. oxygen, nutrient, phytoplankton, and zooplankton dynamics. However, it makes certain simplifications, so that it is not as parameter-heavy or complex as some the larger biogeochemical models that are out there. 
 
-# Wiki structure
+# Wiki and code structure
+Selmaprotbas is written in FORTRAN90. The standard structure of the model code is 1) first declaring and initialising state variables and parameters (you'll find e.g. units and default parameters here) and then 2) the pelagic loop (`do` subroutine), 3) the sediment loop (`do_bottom` subroutine), and 4) (if applicable) the air-interface loop (`do_surface` subroutine). The loops are applied to every relevant grid cell in the model and ensure that the model can be run with different physical host modules that have different spatial dimensions. 
+
+Selmaprotbas follows the standard FABM code structure, using modules. Modules can usually be initialised multiple times (e.g. initialising the _phytoplankton_ module multiple times will create multiple phytoplankton groups in your simulation) and interact with each other via the "coupling" section in the FABM YAML file. 
+
 This wiki contains pages for each of the modules of Selmaprotbas:
 * [Biogeochemistry](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry)
 * Phytoplankton
