@@ -3,8 +3,8 @@ This page refers to the [selmaprotbas.F90](https://github.com/jorritmesman/selma
 The biogeochemistry module is called "selmaprotbas" and this module should only be initialised once.
 
 # Content
-* State variables
-* Parameters
+* [State variables](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#state-variables)
+* [Parameters](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#parameters)
 * Pelagic processes
     * Nitrification
     * Mineralisation
