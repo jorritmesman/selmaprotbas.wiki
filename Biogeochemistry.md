@@ -82,7 +82,7 @@ The biogeochemistry module is called "selmaprotbas" and this module should only 
 | diagnostics | - | .false. | Toggle diagnostic output | Generates extra diagnostic output variables in output file |
 
 # Notes on reading the code
-Due to its object-oriented nature, the code refers to parameters of its own module by `self%`. Numbers have the `_rk` suffix to mark them as "real" (continuous) numbers rather than integers. Both have been removed in the code snippets on this wiki, but will be found in the code itself.
+Due to its object-oriented nature, the code refers to parameters and variables of its own module by `self%`. Numbers have the `_rk` suffix to mark them as "real" (continuous) numbers rather than integers. Both have been removed in the code snippets on this wiki, but will be found in the code itself.
 
 The code has been modified to use several "switches", where e.g. `o2_switch` is 1 if `o2 > 0` and 0 otherwise. Gradual switches (e.g. `nn_gswitch`) are 2nd order Michaelis-Menten equations, by default using a constant of 0.001. This means that are 0 when the variable is 0 and they gradually tend to 1 when the variable reaches high values.
 
