@@ -193,7 +193,7 @@ Burial rates are set as a 1st order exponential decay rate based on `fl_burialra
 
 # Surface processes
 ## Oxygen reaeration
-Oxygen reaeration is the only surface process in the Selmaprotbas biogeochemistry module (although atmospheric fluxes can be set via standard FABM vocabulary).
+Oxygen reaeration is the only surface process in the Selmaprotbas biogeochemistry module (although atmospheric fluxes can be set for any variable via standard FABM vocabulary).
 
 Oxygen reaeration is primarily affected by two separate steps: 1) the oxygen saturation concentration and 2) the piston velocity. Three "method parameters" can be set to affect the reaeration: `o2sat_method` and `o2corr_method` affect the saturation concentration and `o2pvel_method` affects the piston velocity.
 
