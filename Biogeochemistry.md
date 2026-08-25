@@ -89,24 +89,29 @@ The code has been modified to use several "switches", where e.g. `o2_switch` is 
 # Pelagic processes
 ## Nitrification
 Nitrification rate depends on oxygen availability (1st order Michaelis-Menten) and temperature
+
 `o2 / (0.01 + o2) * nitrif_rate * exp(0.11 * temp)` (note: o2 is always positive here, even with `env_type="marine"`)
 
 ## Mineralisation
 ### Effect of temperature
 The base mineralisation rate (`ldn`) is affected by temperature
+
 `ldn = dn * exp(q10_rec*temp)`
 
 ### Denitrification
 Happens only under anoxia and increases with higher `nn`. If `den_frac_denanmx` differs from the default, the denitrification rate `ldn_N` is reduced in favour of `anmx` (see below). 
+
 `ldn_N = ldn * mbnnrate * nn_gswitch * (1.0-o2_switch) * den_frac_denanmx`
 
 ### Anammox and sulphate effects
 These are not used in the default settings, but can be switched on by reducing `den_frac_denanmx` and/or setting `env_type` to "marine" and increasing `mbsrate`.
 
 Anammox behaves similarly to denitrification, but also depends on ammonium
+
 `anmx = ldn * mbnnrate * nn_gswitch * gradual_switch(aa, 0.001) * (1.0 - o2_switch) * (1.0 - den_frac_denanmx)`
 
 Mineralisation with sulphate happens under anoxia and is faster under low nitrate
+
 `ldn_S = ldn * mbsrate * (1.0 - nn_gswitch) * (1.0 - o2_switch)`
 
 ### Chemolithoautotrophic denitrification
