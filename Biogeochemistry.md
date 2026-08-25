@@ -93,7 +93,7 @@ Nitrification rate depends on oxygen availability (1st order Michaelis-Menten) a
 `o2 / (0.01 + o2) * nitrif_rate * exp(0.11 * temp)` (note: o2 is always positive here, even with `env_type="marine"`)
 
 ## Mineralisation
-### Effect of temperature
+### Base rate and effect of temperature
 The base mineralisation rate (`ldn`) is affected by temperature
 
 `ldn = dn * exp(q10_rec*temp)`
@@ -133,3 +133,72 @@ The following pelagic state variables are affected by different processes<br>
 `dd_p: ldn, ldn_N, anmx, ldn_S`<br>
 `dd_si: ldn, ldn_N, anmx, ldn_S`<br>
 
+# Bottom processes
+In the bottom loop, most processes that change the amount of an element in the sediment, are mirrorred by the same amount of change in the pelagic variable, to conserve the mass balance. Burial processes are the only exception to this and are a sink in the model.
+
+## Sedimentation and (bio-)resuspension
+Sedimentation and resuspension regulate the exchange between detritus (`dd`) and sediment fluff (`ff`) (or, for P-Fe, `pw` and `pb`)
+
+Bioresuspension is active in oxic sediments and depends on the `br0` parameter
+
+`biores = br0 * gradual_switch(o2, 0.03)` (`o2` is always positive here)
+
+Sedimentation and "regular" resuspension instead depend on the bottom stress `taub`, which is calculated by the host model. If `taub > tau_crit`, resuspension occurs, otherwise sedimentation occurs. P-Fe is regulated by separate parameters.
+
+`llsd=erorate*(taub-tau_crit)/tau_crit` erosion, if `taub > tau_crit`, otherwise 0 <br>
+`bpsd=eroratepo4*(taub-tau_crit)/tau_crit` erosion of P-Fe, if `taub > tau_crit`, otherwise 0 <br>
+`llds=sedrate*(tau_crit-taub)/tau_crit` sedimentation, if `taub < tau_crit`, otherwise 0 <br>
+`bpds=sedratepo4*(tau_crit-taub)/tau_crit` sedimentation of P-Fe, if `taub < tau_crit`, otherwise 0 <br>
+
+## Mineralisation (sediment)
+Mineralisation in the sediment regulates the conversion of fluff into dissolved inorganic fractions, and the uptake of oxygen.
+
+This section mirrors the pelagic mineralisation equations to a large extent, although the availabilty of oxygen is additionally controlled by the `fds` parameter
+### Base rate and effect of temperature
+The base sediment mineralisation rate (`recs`) is affected by temperature
+
+`recs = dn_sed * exp(q10_recs * temp)`
+
+### Denitrification
+Happens only under anoxia and increases with higher `nn`. If `den_frac_denanmx_sed` differs from the default, the denitrification rate `ldn_N` is reduced in favour of `anmx` (see below). 
+
+`ldn_N = recs * mbnnrate * nnb_gswitch * (1.0-oxb_switch) * den_frac_denanmx_sed`
+
+### Anammox and sulphate effects
+These are not used in the default settings, but can be switched on by reducing `den_frac_denanmx_sed` and/or setting `env_type` to "marine" and increasing `mbsrate`.
+
+Anammox behaves similarly to denitrification, but also depends on ammonium
+
+`anmx = recs * mbnnrate * nnb_gswitch * aab_gswitch * (1.0 - oxb_gswitch)*(1.0 - den_frac_denanmx_sed)`
+
+Mineralisation with sulphate happens under anoxia and is faster under low nitrate
+
+`ldn_S = recs * mbsrate * (1.0 - nnb_gswitch) * (1.0 - oxb_switch)`
+
+### Influence of oxygen and the fds parameter
+Absence of o2 tends to slow down the mineralisation rate, when it relies solely on `ldn_N` (and `anmx` and `ldn_S` if they are used). Under oxic conditions, the `fds` parameter affects what fraction of the sediment is addititionally restricted by `mbnnrate` and availability of ammonium (so, a potential slower form of mineralisation). In the code, this is slower part stored as an auxiliary variable `ldn_ndn`.
+
+## P-Fe retention and liberation
+P retention occurs under oxic conditions and liberation under anoxic conditions. 
+
+`pret = po4ret  * oxb_switch` <br>
+`plib = pliberationrate * (1.0 - oxb_switch)`
+
+`pret` converts pelagic `po` into sediment `pb` and `plib` does the opposite. 
+
+Note: the pelagic `pw` is only created by (bio-)resuspension of `pb` and not formed in the water column
+
+## Burial 
+Burial rates are set as a 1st order exponential decay rate based on `fl_burialrate`, with exception of `pb` which is affected by `pburialrate`. 
+
+# Surface processes
+## Oxygen reaeration
+Oxygen reaeration is the only surface process in the Selmaprotbas biogeochemistry module (although atmospheric fluxes can be set via standard FABM vocabulary).
+
+Oxygen reaeration is primarily affected by two separate steps: 1) the oxygen saturation concentration and 2) the piston velocity. Three "method parameters" can be set to affect the reaeration: `o2sat_method` and `o2corr_method` affect the saturation concentration and `o2pvel_method` affects the piston velocity.
+
+### o2sat_method
+
+### o2corr_method
+
+### o2pvel_method
