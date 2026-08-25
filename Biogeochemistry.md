@@ -5,14 +5,15 @@ The biogeochemistry module is called "selmaprotbas" and this module should only 
 # Content
 * [State variables](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#state-variables)
 * [Parameters](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#parameters)
+* Notes on reading the code
 * Pelagic processes
     * Nitrification
     * Mineralisation
         * Effect of temperature
-        * Effect of nitrate
         * Denitrification
         * Anammox and sulphate effects
-        * Oxygen uptake
+        * Chemolithoautotrophic denitrification
+        * Effect on state variables
 * Bottom processes
     * Resuspension and sedimentation
     * Mineralisation
@@ -79,3 +80,49 @@ The biogeochemistry module is called "selmaprotbas" and this module should only 
 | pvel| m/d | 5.0 | Piston velocity | Only used if o2pvel_method=1 |
 | elevation| m.a.s.l. | 0.0 | Elevation of the surface in meters above sea level| Only used if o2corr_method=1 |
 | diagnostics | - | .false. | Toggle diagnostic output | Generates extra diagnostic output variables in output file |
+
+# Notes on reading the code
+Due to its object-oriented nature, the code refers to parameters of its own module by `self%`. Numbers have the `_rk` suffix to mark them as "real" (continuous) numbers rather than integers. Both have been removed in the code snippets on this wiki, but will be found in the code itself.
+
+The code has been modified to use several "switches", where e.g. `o2_switch` is 1 if `o2 > 0` and 0 otherwise. Gradual switches (e.g. `nn_gswitch`) are 2nd order Michaelis-Menten equations, by default using a constant of 0.001. This means that are 0 when the variable is 0 and they gradually tend to 1 when the variable reaches high values.
+
+# Pelagic processes
+## Nitrification
+Nitrification rate depends on oxygen availability (1st order Michaelis-Menten) and temperature
+`o2 / (0.01 + o2) * nitrif_rate * exp(0.11 * temp)` (note: o2 is always positive here, even with `env_type="marine"`)
+
+## Mineralisation
+### Effect of temperature
+The base mineralisation rate (`ldn`) is affected by temperature
+`ldn = dn * exp(q10_rec*temp)`
+
+### Denitrification
+Happens only under anoxia and increases with higher `nn`. If `den_frac_denanmx` differs from the default, the denitrification rate `ldn_N` is reduced in favour of `anmx` (see below). 
+`ldn_N = ldn * mbnnrate * nn_gswitch * (1.0-o2_switch) * den_frac_denanmx`
+
+### Anammox and sulphate effects
+These are not used in the default settings, but can be switched on by reducing `den_frac_denanmx` and/or setting `env_type` to "marine" and increasing `mbsrate`.
+
+Anammox behaves similarly to denitrification, but also depends on ammonium
+`anmx = ldn * mbnnrate * nn_gswitch * gradual_switch(aa, 0.001) * (1.0 - o2_switch) * (1.0 - den_frac_denanmx)`
+
+Mineralisation with sulphate happens under anoxia and is faster under low nitrate
+`ldn_S = ldn * mbsrate * (1.0 - nn_gswitch) * (1.0 - o2_switch)`
+
+### Chemolithoautotrophic denitrification
+Chemolithoautotrophic denitrification happens under anoxia and is faster at high `nn`
+Reference: Schmidt & Eggert (2012). A regional 3D coupled ecosystem model of the Benguela upwelling system. Marine Science Reports, 87
+`ade = ade_r0 * gradual_switch(nn, alphaade) * (1.0 - o2_switch)`
+
+## Effect on state variables
+The following pelagic state variables are affected by different processes<br>
+`o2: ldn, ldn_S, nf, ade`<br>
+`aa: ldn, ldn_N, anmx, ldn_S, nf`<br>
+`nn: ldn_N, anmx, nf, ade `<br>
+`po: ldn, ldn_N, anmx, ldn_S`<br>
+`si: ldn, ldn_N, anmx, ldn_S`<br>
+`dd_c: ldn, ldn_N, anmx, ldn_S`<br>
+`dd_n: ldn, ldn_N, anmx, ldn_S`<br>
+`dd_p: ldn, ldn_N, anmx, ldn_S`<br>
+`dd_si: ldn, ldn_N, anmx, ldn_S`<br>
+
