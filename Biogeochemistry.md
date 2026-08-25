@@ -2,29 +2,6 @@ This page refers to the [selmaprotbas.F90](https://github.com/jorritmesman/selma
 
 The biogeochemistry module is called "selmaprotbas" and this module should only be initialised once.
 
-# Content
-* [State variables](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#state-variables)
-* [Parameters](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#parameters)
-* [Notes on reading the code](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#notes-on-reading-the-code)
-* [Pelagic processes](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#pelagic-processes)
-    * [Nitrification](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#nitrification)
-    * [Mineralisation](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#mineralisation)
-        * [Effect of temperature](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#effect-of-temperature)
-        * [Denitrification](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#denitrification)
-        * [Anammox and sulphate effects](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#anammox-and-sulphate-effects)
-        * [Chemolithoautotrophic denitrification](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#chemolithoautotrophic-denitrification)
-    * [Effect on state variables](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#effect-on-state-variables)
-* Bottom processes
-    * Resuspension and sedimentation
-    * Mineralisation
-        * Effect of temperature
-        * Effect of nitrate
-        * Denitrification
-        * Anammox and sulphate effects
-        * Oxygen uptake (from the water column)
-* Surface processes
-    * Oxygen reaeration
-
 # State variables
 | State variable | Long name | Unit | Domain | Information |
 | -------- | ------- | ------- | ------- | ------- |
@@ -195,10 +172,43 @@ Burial rates are set as a 1st order exponential decay rate based on `fl_burialra
 ## Oxygen reaeration
 Oxygen reaeration is the only surface process in the Selmaprotbas biogeochemistry module (although atmospheric fluxes can be set for any variable via standard FABM vocabulary).
 
-Oxygen reaeration is primarily affected by two separate steps: 1) the oxygen saturation concentration and 2) the piston velocity. Three "method parameters" can be set to affect the reaeration: `o2sat_method` and `o2corr_method` affect the saturation concentration and `o2pvel_method` affects the piston velocity.
+Oxygen reaeration is primarily affected by two separate steps: 1) the oxygen saturation concentration and 2) the piston velocity. Three "method parameters" can be set to affect the reaeration: `o2sat_method` and `o2corr_method` affect the saturation concentration and `o2pvel_method` affects the piston velocity. The final oxygen flux is `p_vel * (osat - o2)`.
 
 ### o2sat_method
+**`o2sat_method=1`** (default)<br>
+Calculates oxygen saturation according to [Weiss (1970)](https://doi.org/10.1016/0011-7471(70)90037-9), which considers both temperature and salinity
+
+**`o2sat_method=2`**<br>
+Source as written in original SELMA code: "use polynom approximation to order S & T ** 3 for oxygen saturation derived from
+www.helcom.fi/Monas/CombineManual2/PartB/AnnexB-8Appendix3.pdf". This is a polynomial derived from [Weiss (1970)](https://doi.org/10.1016/0011-7471(70)90037-9).
+
+**`o2sat_method=3`**<br>
+This is a simplified linear dependency on temperature, from the original ERGOM paper [Neumann (2000)](https://doi.org/10.1016/S0924-7963(00)00030-0). IMPORTANT: this is valid for seawater only!
 
 ### o2corr_method
+**`o2corr_method=0`** (default)<br>
+By default, no correction of the oxygen saturation for altitude/pressure is applied (following default SELMA behaviour)
+
+**`o2corr_method=1`**<br>
+Provide the `elevation` parameter and adjust saturation based on that. The elevation correction is inherited from the correction term used in Marelac R package for oxygen saturation based on the "paul" method. The "paul" method is based on _Paul L, 1985. Das thermische Regime der Talsperre Saidenbach und einige Beziehungen zwischen abiotischen und biotischen Komponenten_. This relationship was determined only for some lakes in Germany and may not be valid far outside that range, but it can be a useful correction in case the host model does not provide air pressure (and therefore `o2corr_method=2` would not work). It is a linear correction that adjusts the air pressure by about 1.2% per 100m.
+
+**`o2corr_method=2`**<br>
+Uses the air pressure from the host model to correct the saturation concentration (which was calculated assuming standard sea level pressure). From the iHAMOCC model, see https://github.com/BoldingBruggeman/fabm-ihamocc
 
 ### o2pvel_method
+All methods include effects of wind and water temperature, apart from `o2pvel_method=1`
+
+**`o2pvel_method=1`**<br>
+The user provides a constant piston velocity using the `pvel` parameter..
+
+**`o2pvel_method=2`** (default)<br>
+Using the default method, piston velocity depends on wind and temperature. Source: [Liss & Merlivat (1986)](https://doi.org/10.1007/978-94-009-4738-2_5) (referred to by [Miladinova & Stips, 2010](https://doi.org/10.5194/os-6-461-2010)))
+
+**`o2pvel_method=3`**<br>
+Based on [Cole & Caroco (1998, L&O)](https://doi.org/10.4319/lo.1998.43.4.0647) following [Staehr et al. (2010, L&O Methods)](https://doi.org/10.4319/lom.2010.8.0628). The Schmidt number in this equation was determined for **freshwater**, based on [Wanninkhof (1992, Journ. of Geophys. Res.)](https://doi.org/10.1029/92JC00188).
+
+**`o2pvel_method=4`**<br>
+Exactly the same as `o2pvel_method=4`, but now the Schmidt number was determined for **seawater**.
+
+**`o2pvel_method=5`**<br>
+Method from the iHAMOCC model (https://github.com/BoldingBruggeman/fabm-ihamocc) and Schmidt number from [Wanninkhof (2014)](https://doi.org/10.4319/lom.2014.12.351), Table 1, **for seawater**. Note that the ice-cover correction from the iHAMOCC model is not applied here.
