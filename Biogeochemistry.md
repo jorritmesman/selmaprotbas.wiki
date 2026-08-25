@@ -5,15 +5,15 @@ The biogeochemistry module is called "selmaprotbas" and this module should only 
 # Content
 * [State variables](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#state-variables)
 * [Parameters](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#parameters)
-* Notes on reading the code
-* Pelagic processes
-    * Nitrification
-    * Mineralisation
-        * Effect of temperature
-        * Denitrification
-        * Anammox and sulphate effects
-        * Chemolithoautotrophic denitrification
-        * Effect on state variables
+* [Notes on reading the code](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#notes-on-reading-the-code)
+* [Pelagic processes](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#pelagic-processes)
+    * [Nitrification](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#nitrification)
+    * [Mineralisation](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#mineralisation)
+        * [Effect of temperature](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#effect-of-temperature)
+        * [Denitrification](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#denitrification)
+        * [Anammox and sulphate effects](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#anammox-and-sulphate-effects)
+        * [Chemolithoautotrophic denitrification](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#chemolithoautotrophic-denitrification)
+    * [Effect on state variables](https://github.com/jorritmesman/selmaprotbas/wiki/Biogeochemistry#effect-on-state-variables)
 * Bottom processes
     * Resuspension and sedimentation
     * Mineralisation
@@ -111,7 +111,9 @@ Mineralisation with sulphate happens under anoxia and is faster under low nitrat
 
 ### Chemolithoautotrophic denitrification
 Chemolithoautotrophic denitrification happens under anoxia and is faster at high `nn`
+
 Reference: Schmidt & Eggert (2012). A regional 3D coupled ecosystem model of the Benguela upwelling system. Marine Science Reports, 87
+
 `ade = ade_r0 * gradual_switch(nn, alphaade) * (1.0 - o2_switch)`
 
 ## Effect on state variables
